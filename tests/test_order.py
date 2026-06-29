@@ -1,37 +1,21 @@
+import allure
 import pytest
-import time
-from selenium import webdriver
-from selenium.webdriver.firefox.options import Options
 from pages.main_page import MainPage
 from pages.order_page import OrderPage
-from locators.locator import MainPageLocators
 from data import TestData
 
 
+@allure.feature("Оформление заказа")
 class TestOrder:
-    @pytest.fixture
-    def driver(self):
-        options = Options()
-        options.add_argument("--width=1920")
-        options.add_argument("--height=1080")
-        driver = webdriver.Firefox(options=options)
-        driver.maximize_window()
-        yield driver
-        driver.quit()
-
+    @allure.title("Проверка оформления заказа с разными данными")
     @pytest.mark.parametrize("order_data", TestData.ORDER_DATA)
     @pytest.mark.parametrize("button_position", ["top", "bottom"])
     def test_order_flow(self, driver, order_data, button_position):
         main_page = MainPage(driver)
         main_page.open()
         
-        if button_position == "top":
-            main_page.click_order_button_top()
-        else:
-            driver.execute_script("arguments[0].scrollIntoView();", 
-                                 driver.find_element(*MainPageLocators.ORDER_BUTTON_BOTTOM))
-            time.sleep(1)
-            main_page.click_order_button_bottom()
+        # Вызов метода, который сам обрабатывает позицию кнопки
+        main_page.click_order_button(button_position)
         
         order_page = OrderPage(driver)
         order_page.fill_personal_info(

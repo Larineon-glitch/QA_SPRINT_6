@@ -45,3 +45,7 @@ class OrderPageLocators:
     
     # Кнопка "Посмотреть статус"
     STATUS_BUTTON = (By.XPATH, "//button[text()='Посмотреть статус']")
+
+
+
+    
