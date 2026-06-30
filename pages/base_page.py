@@ -38,16 +38,12 @@ class BasePage:
 
     @allure.step("Переключиться на новое окно и дождаться загрузки")
     def switch_to_new_window_and_wait(self):
-        # Сохраняем текущее окно
         main_window = self.driver.current_window_handle
-        # Ждём появления нового окна
         self.wait.until(lambda d: len(d.window_handles) > 1)
-        # Переключаемся на новое окно
         for window in self.driver.window_handles:
             if window != main_window:
                 self.driver.switch_to.window(window)
                 break
-        # Ждём, пока URL не станет not about:blank
         self.wait.until(lambda d: d.current_url != "about:blank")
 
     @allure.step("Переключиться на окно по индексу")

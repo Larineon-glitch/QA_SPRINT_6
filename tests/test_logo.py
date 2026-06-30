@@ -13,9 +13,10 @@ class TestLogo:
         main_page.click_order_button_top()
         main_page.click_scooter_logo()
         
+        # одгознач url
+        main_page.wait.until(lambda d: d.current_url == Urls.MAIN_URL)
         current_url = main_page.get_current_url()
-        expected_urls = [Urls.MAIN_URL, Urls.MAIN_URL + "/"]
-        assert current_url in expected_urls, \
+        assert current_url == Urls.MAIN_URL, \
             f"Текущий URL: {current_url}, ожидался: {Urls.MAIN_URL}"
 
     @allure.title("Проверка открытия Дзена по логотипу 'Яндекса'")
@@ -24,7 +25,7 @@ class TestLogo:
         main_page.open()
         main_page.click_yandex_logo()
         
-        # Ждём и переключаемся на новое окно
+        # переключаемся на новое окно
         main_page.switch_to_new_window_and_wait()
 
         current_url = main_page.get_current_url()
